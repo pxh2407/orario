@@ -10,8 +10,8 @@
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="LUTE Milazzo">
   <meta property="og:title" content="Orario LUTE · dal 7 al 11 dicembre">
-  <meta property="og:description" content="LUTE Milazzo · Giorno, aula, orario e docente di ogni lezione della settimana. Apri per vedere l'orario completo.">
-  <meta property="og:image" content="https://pxh2407.github.io/orario/images/copertina-2026-12-07.jpg">
+  <meta property="og:description" content="Lunedì 7 e martedì 8: lezioni sospese. LUTE Milazzo · Giorno, aula, orario e docente di ogni lezione della settimana. Apri per vedere l'orario completo.">
+  <meta property="og:image" content="https://pxh2407.github.io/orario/images/copertina-2026-12-07-b.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <!-- Foglio A4 e testi delle lezioni sospese (in comune con Gestione Orario) -->
-  <script src="foglio-a4.js?v=26"></script>
+  <script src="foglio-a4.js?v=27"></script>
 
   <script>
     tailwind.config = {
@@ -373,6 +373,7 @@
     let currentDayFilter = 'TUTTI';
     let currentAulaFilter = 'ALL';
     let currentSearchQuery = '';
+    let giorniFermi = [];   // giorni con tutte le lezioni sospese (feste): un solo avviso al posto delle schede
     let currentActiveLesson = null;
 
     function getFilteredLessons() {
@@ -403,9 +404,19 @@
       const counterBadge = document.getElementById('counterBadge');
       
       const filtered = getFilteredLessons();
-      counterBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'lezione' : 'lezioni'}`;
+      // Giorni interamente sospesi (2026-12-05): un solo avviso al posto delle schede. Solo senza ricerca
+      // e senza filtro aula, così cercando "Patchwork" si trova ancora la sua scheda con SOSPESA.
+      const raggruppa = !currentSearchQuery.trim() && currentAulaFilter === 'ALL';
+      const pezzi = [];
+      filtered.forEach(l => {
+        if (raggruppa && giorniFermi.includes(l.day)) {
+          if (!pezzi.some(p => p.avviso === l.day)) pezzi.push({ avviso: l.day });
+        } else pezzi.push({ lezione: l });
+      });
+      const nSchede = pezzi.filter(p => p.lezione).length;
+      counterBadge.textContent = nSchede ? `${nSchede} ${nSchede === 1 ? 'lezione' : 'lezioni'}` : 'nessuna lezione';
 
-      if (filtered.length === 0) {
+      if (pezzi.length === 0) {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
@@ -413,7 +424,9 @@
 
       emptyState.classList.add('hidden');
       
-      container.innerHTML = filtered.map(lesson => {
+      container.innerHTML = pezzi.map(p => {
+        if (p.avviso) return avvisoGiornoFermo(p.avviso);
+        const lesson = p.lezione;
         const aulaBadgeClass = aulaColorMap[lesson.aula] || 'bg-slate-700 text-white';
 
         return `
@@ -563,6 +576,19 @@
               </div>`).join('')}
           </div>`;
       }).join('');
+    }
+
+    // riquadro unico per un giorno con tutte le lezioni sospese: "Martedì 8 dicembre: lezioni sospese · Festività"
+    function avvisoGiornoFermo(day) {
+      const det = FOGLIO_A4.dettaglioFermo(lessonsData.filter(l => l.day === day));
+      return `
+          <div class="col-span-full rounded-2xl border-2 border-red-300 bg-red-50 px-5 py-4 flex items-center gap-4">
+            <i class="ph-bold ph-pause-circle text-4xl text-red-700 flex-shrink-0"></i>
+            <div>
+              <p class="text-lg sm:text-xl font-bold text-red-800">${maiusc(FOGLIO_A4.nomeGiorno(settimana.dal, day))}: lezioni sospese</p>
+              ${det ? `<p class="text-sm sm:text-base font-semibold text-red-700 mt-0.5">${escHtml(det)}</p>` : ''}
+            </div>
+          </div>`;
     }
 
     function selectDay(day) {
@@ -722,18 +748,20 @@
     function buildA4Html() {
       const days = GIORNI.filter(g => lessonsData.some(l => l.day === g));
       const note = FOGLIO_A4.note(lessonsData, settimana.dal);   // lezioni sospese: "vedi nota n" e note in calce
+      const fermi = FOGLIO_A4.giorniFermi(lessonsData);          // giorni tutti sospesi: una riga sola
       const blocks = days.map(day => {
         const lessons = lessonsData.filter(l => l.day === day);   // già ordinate per ora e aula
+        const fermo = fermi.includes(day);
         const html = `
           <div class="a4-day">
             <div class="a4-dayhead">${day} <span>${dataGiorno(day)}</span></div>
-            ${FOGLIO_A4.gruppi(lessons, l => a4AulaColors[l.aula] || '#334155', l => note.numero.get(l.id))}
+            ${fermo ? FOGLIO_A4.rigaFermo(lessons) : FOGLIO_A4.gruppi(lessons, l => a4AulaColors[l.aula] || '#334155', l => note.numero.get(l.id))}
           </div>`;
-        return { html, n: lessons.length };
+        return { html, n: fermo ? 1 : lessons.length };
       });
 
-      // Divido i giorni in due colonne con circa lo stesso numero di lezioni
-      const half = lessonsData.length / 2;
+      // Divido i giorni in due colonne con circa lo stesso numero di righe
+      const half = blocks.reduce((s, b) => s + b.n, 0) / 2;
       let left = 0, split = 0;
       while (split < blocks.length && Math.abs(left + blocks[split].n - half) < Math.abs(left - half)) {
         left += blocks[split].n;
@@ -885,11 +913,14 @@
 
     function creaPulsantiGiorni() {
       const giorni = GIORNI.filter(g => lessonsData.some(l => l.day === g));
-      currentDayFilter = giornoDiOggi(giorni);
+      giorniFermi = FOGLIO_A4.giorniFermi(lessonsData);
+      // si apre sul giorno di oggi, saltando i giorni con tutte le lezioni sospese (2026-12-05)
+      currentDayFilter = giornoDiOggi(giorni.filter(g => !giorniFermi.includes(g)));
+      const nSettimana = lessonsData.filter(l => !giorniFermi.includes(l.day)).length;
       document.getElementById('dayTabs').innerHTML =
-        `<button onclick="selectDay('TUTTI')" data-day="TUTTI" class="day-tab col-span-2">Tutta la Settimana (${lessonsData.length})</button>` +
+        `<button onclick="selectDay('TUTTI')" data-day="TUTTI" class="day-tab col-span-2">Tutta la Settimana (${nSettimana})</button>` +
         giorni.map(g => `<button onclick="selectDay('${g}')" data-day="${g}" class="day-tab">
-            ${maiusc(g.toLowerCase())} ${dataGiorno(g).replace(/ \d{4}$/, '')} <span class="ml-1 text-xs opacity-75">(${lessonsData.filter(l => l.day === g).length})</span>
+            ${maiusc(g.toLowerCase())} ${dataGiorno(g).replace(/ \d{4}$/, '')} <span class="ml-1 text-xs opacity-75">(${giorniFermi.includes(g) ? 'sospeso' : lessonsData.filter(l => l.day === g).length})</span>
           </button>`).join('');
       selectDay(currentDayFilter);   // applica gli stili (giorno scelto in blu scuro)
     }

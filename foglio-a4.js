@@ -60,6 +60,39 @@ const FOGLIO_A4 = (() => {
     return { numero, testi };
   }
 
+  // ---------- giorni interamente sospesi (feste, chiusure) — dal 2026-12-05 ----------
+  // Un giorno è «fermo» quando ha almeno due lezioni e sono tutte sospese (stessa regola delle note in calce).
+  // La pagina dei soci mostra un solo avviso, il foglio A4 una sola riga, la copertina una riga in rosso.
+  function giorniFermi(lezioni) {
+    return GIORNI.filter(g => {
+      const lez = lezioni.filter(l => l.day === g);
+      return lez.length > 1 && lez.every(l => l.sospesa);
+    });
+  }
+  // "lunedì 7 dicembre"
+  function nomeGiorno(dal, giorno) {
+    const d = data(dal); d.setDate(d.getDate() + GIORNI.indexOf(giorno));
+    return `${SETTIMANA[d.getDay()]} ${giornoMese(d)}`;
+  }
+  // motivo e ripresa comuni alle lezioni di un giorno fermo: "Festività · riprendono lunedì 14 dicembre" (o "")
+  function dettaglioFermo(lez) {
+    const motivi = [...new Set(lez.map(l => l.motivo).filter(Boolean))];
+    const riprese = [...new Set(lez.map(l => l.riprende || ''))];
+    const parti = [];
+    if (motivi.length === 1) parti.push(motivi[0]);
+    if (riprese.length === 1 && riprese[0]) parti.push('riprendono ' + ripresaLunga(lez[0]).replace(/^riprende /, ''));
+    return parti.join(' · ');
+  }
+  // riga rossa della copertina: "Lunedì 7 e martedì 8: lezioni sospese" · "Lezioni sospese tutta la settimana" · ""
+  function rigaCopertina(lezioni, dal) {
+    const fermi = giorniFermi(lezioni);
+    if (!fermi.length) return '';
+    if (fermi.length === GIORNI.filter(g => lezioni.some(l => l.day === g)).length) return 'Lezioni sospese tutta la settimana';
+    const nomi = fermi.map(g => { const d = data(dal); d.setDate(d.getDate() + GIORNI.indexOf(g)); return `${SETTIMANA[d.getDay()]} ${d.getDate()}`; });
+    const elenco = nomi.length === 1 ? nomi[0] : nomi.slice(0, -1).join(', ') + ' e ' + nomi[nomi.length - 1];
+    return elenco.charAt(0).toUpperCase() + elenco.slice(1) + ': lezioni sospese';
+  }
+
   // ---------- pezzi del foglio ----------
   // intestazione in una riga: logo, "Orario LUTE dal 2 al 6 novembre" (senza anno) e, a destra, lezioni e aggiornamento
   function testata(logo, periodo, lezioni, aggiornato) {
@@ -96,6 +129,12 @@ const FOGLIO_A4 = (() => {
         <div class="a4-txt"><b>${l.sospesa ? `<em class="a4-barrato">${esc(l.title)}<i></i></em>` : esc(l.title)}</b><wbr>${l.teacher ? `<span class="a4-doc">${esc(l.teacher)}</span>` : ''}<wbr>${l.nota && !l.sospesa ? `<span class="a4-vedi">${esc(l.nota)}</span>` : ''}<wbr>${l.sospesa ? `<span class="a4-vedi">SOSPESA</span>` : ''}</div>
       </div>`;
   }
+  // giorno fermo nel foglio A4: una sola riga al posto delle lezioni (2026-12-05)
+  function rigaFermo(lez) {
+    const det = dettaglioFermo(lez);
+    return `
+      <div class="a4-gruppo a4-fermo"><div class="a4-fermo-txt">LEZIONI SOSPESE${det ? `<span>${esc(det)}</span>` : ''}</div></div>`;
+  }
   function blocchiNote(testi) {
     return '';  // nota a piè di pagina tolta su richiesta (2026-11-04): ogni lezione sospesa dice «SOSPESA»
     if (!testi.length) return '';
@@ -114,7 +153,11 @@ const FOGLIO_A4 = (() => {
       c.lastElementChild.getBoundingClientRect().bottom > cols.getBoundingClientRect().bottom + 0.5);
     let k = 1, tolti = 0;
     const metti = v => { k = v; cols.style.setProperty('--k', v); };
+    // testo che esce DI LATO dalla colonna: nomi lunghi senza spazi, come «Calamera/Maarit/Piera/Carmela/Rosa», che
+    // non vanno mai a capo. Succede quando c'è molto posto e il testo cresce (giorni sospesi in una riga, 2026-12-05)
+    const largo = () => [...cols.children].some(c => c.scrollWidth > c.clientWidth + 1);
     metti(1.3);
+    while (largo() && k > K_MINIMO) metti(Math.max(K_MINIMO, Math.round((k - 0.01) * 100) / 100));
     while (fuori().length && k > K_DOCENTE) metti(Math.max(K_DOCENTE, Math.round((k - 0.01) * 100) / 100));
     for (let f = fuori(); f.length; f = fuori()) {
       const doc = f.flatMap(c => [...c.querySelectorAll('.a4-doc:not(.a4-via)')])
@@ -153,6 +196,10 @@ const FOGLIO_A4 = (() => {
     .a4-doc.a4-via { display: none !important; }
     .a4-vedi { color: #991b1b; font-weight: 700; }
     .a4-sospesa { background: transparent; }
+    /* giorno interamente sospeso: una riga sola, in rosso, al posto delle lezioni */
+    .a4-fermo { border-color: #991b1b; }
+    .a4-fermo-txt { padding: calc(6px * var(--k)) 10px; color: #991b1b; font-weight: 700; font-size: calc(16px * var(--k)); letter-spacing: 0.04em; }
+    .a4-fermo-txt span { margin-left: 0.7em; font-size: calc(13px * var(--k)); letter-spacing: 0; white-space: nowrap; }
     /* barrato disegnato con una linea vera: html2canvas metterebbe la riga di text-decoration sopra il testo */
     .a4-barrato { font-style: normal; }
     .a4-barrato i { display: none; }
@@ -190,12 +237,13 @@ const FOGLIO_A4 = (() => {
   // html2canvas mette il testo più in basso del browser: nella copia da fotografare (onclone) lo rialzo
   function correggiPerFoto(doc) {
     doc.querySelectorAll('.a4-aula').forEach(el => { el.innerHTML = '<span style="position:relative;top:-5px">' + el.innerHTML + '</span>'; });
-    doc.querySelectorAll('.a4-ora span, .a4-txt, .a4-title, .a4-info, .a4-nota').forEach(el => { el.style.position = 'relative'; el.style.top = '-6px'; });
+    doc.querySelectorAll('.a4-ora span, .a4-txt, .a4-title, .a4-info, .a4-nota, .a4-fermo-txt').forEach(el => { el.style.position = 'relative'; el.style.top = '-6px'; });
     doc.querySelectorAll('.a4-barrato i').forEach(el => { el.style.top = 'calc(52% + 6px)'; });
     doc.querySelectorAll('.a4-dayhead').forEach(el => { el.innerHTML = '<span style="position:relative;top:-6px;opacity:1">' + el.innerHTML + '</span>'; el.firstChild.style.cssText += ';display:flex;justify-content:space-between;width:100%;letter-spacing:inherit;text-transform:inherit;font-weight:inherit'; });
   }
 
-  return { SETTIMANA, MESI, correggiPerFoto, ripresaLunga, ripresaBreve, ripresaProposta, note, testata, gruppi, blocchiNote, adatta, installa, caratteriPronti };
+  return { SETTIMANA, MESI, correggiPerFoto, ripresaLunga, ripresaBreve, ripresaProposta, note, testata, gruppi, blocchiNote, adatta, installa, caratteriPronti,
+           giorniFermi, nomeGiorno, dettaglioFermo, rigaCopertina, rigaFermo };
 })();
 
 if (typeof module !== 'undefined') module.exports = FOGLIO_A4;
