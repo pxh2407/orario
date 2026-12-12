@@ -1,8 +1,8 @@
 {
- "dal": "2026-12-07",
- "al": "2026-12-11",
- "aggiornato": "2026-12-03",
- "pubblicato": "2026-12-05T15:22:22.223Z",
+ "dal": "2026-12-14",
+ "al": "2026-12-18",
+ "aggiornato": "2026-12-11",
+ "pubblicato": "2026-12-12T11:00:08.000Z",
  "versioneImmagini": 2,
  "lezioni": [
   {
@@ -17,8 +17,20 @@
    "categoryColor": "bg-lime-700",
    "cod": "525",
    "description": "",
-   "nota": "Ogni 15 giorni",
-   "sospesa": true
+   "nota": "Ogni 15 giorni"
+  },
+  {
+   "id": "LUN-1",
+   "day": "LUNEDÌ",
+   "startTime": "15:30",
+   "endTime": "17:30",
+   "aula": "S07",
+   "title": "Dipingiamo insieme",
+   "teacher": "GUERRESCHI M.",
+   "category": "Arte & Creatività",
+   "categoryColor": "bg-emerald-500",
+   "cod": "130",
+   "description": "Laboratorio artistico pratico dedicato alla pittura, all'esplorazione del colore su tela e all'acquerello. Cavalletti, tavolozze e colori ad olio e acrilico forniti per la libera espressione espressiva."
   },
   {
    "id": "LUN-mv593b0b",
@@ -35,20 +47,6 @@
    "sospesa": true
   },
   {
-   "id": "LUN-1",
-   "day": "LUNEDÌ",
-   "startTime": "15:30",
-   "endTime": "17:30",
-   "aula": "S07",
-   "title": "Dipingiamo insieme",
-   "teacher": "GUERRESCHI M.",
-   "category": "Arte & Creatività",
-   "categoryColor": "bg-emerald-500",
-   "cod": "130",
-   "description": "Laboratorio artistico pratico dedicato alla pittura, all'esplorazione del colore su tela e all'acquerello. Cavalletti, tavolozze e colori ad olio e acrilico forniti per la libera espressione espressiva.",
-   "sospesa": true
-  },
-  {
    "id": "LUN-3",
    "day": "LUNEDÌ",
    "startTime": "16:30",
@@ -59,8 +57,7 @@
    "category": "Artigianato & Moda",
    "categoryColor": "bg-amber-600",
    "cod": "550",
-   "description": "Creazione artigianale di accessori e monili unici riutilizzando tessuti pregiati, perle in legno, cordoncini e passamaneria con tecniche di ricamo e montaggio a mano.",
-   "sospesa": true
+   "description": "Creazione artigianale di accessori e monili unici riutilizzando tessuti pregiati, perle in legno, cordoncini e passamaneria con tecniche di ricamo e montaggio a mano."
   },
   {
    "id": "LUN-tar",
@@ -73,8 +70,7 @@
    "category": "Tradizioni Popolari",
    "categoryColor": "bg-orange-600",
    "cod": "250",
-   "description": "Musica tradizionale siciliana e del sud Italia: passi tipici della tarantella, ritmi con tamburelli e coinvolgenti danze popolari.",
-   "sospesa": true
+   "description": "Musica tradizionale siciliana e del sud Italia: passi tipici della tarantella, ritmi con tamburelli e coinvolgenti danze popolari."
   },
   {
    "id": "LUN-2",
@@ -82,13 +78,12 @@
    "startTime": "16:30",
    "endTime": "18:30",
    "aula": "S09",
-   "title": "Vi racconto un film…",
+   "title": "Vi racconto un film… \"La mattina scrivo\"",
    "teacher": "ISGRO' A.N.",
    "category": "Cinema & Cultura",
    "categoryColor": "bg-sky-600",
    "cod": "020",
-   "description": "Analisi cinematografica, scomposizione visiva e approfondimento critico di pellicole storiche con visioni guidate di sequenze chiave e dibattito culturale in aula.",
-   "sospesa": true
+   "description": "Analisi cinematografica, scomposizione visiva e approfondimento critico di pellicole storiche con visioni guidate di sequenze chiave e dibattito culturale in aula."
   },
   {
    "id": "LUN-6",
@@ -101,8 +96,7 @@
    "category": "Benessere & Movimento",
    "categoryColor": "bg-rose-600",
    "cod": "215",
-   "description": "Coreografie di gruppo a tempo di musica, passi sincroni e attività motoria a basso impatto per mantenere agilità, coordinazione e buonumore.",
-   "sospesa": true
+   "description": "Coreografie di gruppo a tempo di musica, passi sincroni e attività motoria a basso impatto per mantenere agilità, coordinazione e buonumore."
   },
   {
    "id": "LUN-mv593b0c",
@@ -115,8 +109,7 @@
    "category": "Storia & Pensiero",
    "categoryColor": "bg-indigo-700",
    "cod": "420",
-   "description": "",
-   "sospesa": true
+   "description": ""
   },
   {
    "id": "LUN-5",
@@ -129,8 +122,7 @@
    "category": "Arte & Creatività",
    "categoryColor": "bg-emerald-600",
    "cod": "515",
-   "description": "Tecniche di decorazione pittorica applicate a seta, lino e cotone. Utilizzo di colori specifici per tessuti, stencil, sfumature ed effetti a rilievo.",
-   "sospesa": true
+   "description": "Tecniche di decorazione pittorica applicate a seta, lino e cotone. Utilizzo di colori specifici per tessuti, stencil, sfumature ed effetti a rilievo."
   },
   {
    "id": "LUN-4",
@@ -143,8 +135,7 @@
    "category": "Giochi & Socialità",
    "categoryColor": "bg-purple-600",
    "cod": "245",
-   "description": "Tavoli di gioco strategico e socialità. Studio delle regole federali, combinazioni di carte, prese dal monte scarti e gestione del pozzetto con tornei amichevoli.",
-   "sospesa": true
+   "description": "Tavoli di gioco strategico e socialità. Studio delle regole federali, combinazioni di carte, prese dal monte scarti e gestione del pozzetto con tornei amichevoli."
   },
   {
    "id": "LUN-8",
@@ -157,8 +148,20 @@
    "category": "Benessere & Movimento",
    "categoryColor": "bg-rose-600",
    "cod": "215",
-   "description": "Seconda sessione serale di danze collettive su ritmi folk e latini per stimolare l'equilibrio, il senso del ritmo e la mobilità fisica.",
-   "sospesa": true
+   "description": "Seconda sessione serale di danze collettive su ritmi folk e latini per stimolare l'equilibrio, il senso del ritmo e la mobilità fisica."
+  },
+  {
+   "id": "MAR-cin010",
+   "day": "MARTEDÌ",
+   "startTime": "15:30",
+   "endTime": "17:30",
+   "aula": "S09",
+   "title": "Storia del cinema italiano",
+   "teacher": "LAGANÀ S.",
+   "category": "Cinema d'Autore",
+   "categoryColor": "bg-sky-600",
+   "cod": "010",
+   "description": "Viaggio tra i capolavori del Neorealismo, la commedia all'italiana e i grandi registi che hanno reso celebre il cinema italiano nel mondo (Fellini, Visconti, Antonioni)."
   },
   {
    "id": "MAR-1",
@@ -171,24 +174,7 @@
    "category": "Tradizioni & Artigianato",
    "categoryColor": "bg-amber-700",
    "cod": "535",
-   "description": "Antica arte manuale dell'intreccio di canne, vimini ed essenze naturali per la creazione di ceste tradizionali e manufatti rustici.",
-   "sospesa": true,
-   "motivo": "Festività"
-  },
-  {
-   "id": "MAR-mv593b0d",
-   "day": "MARTEDÌ",
-   "startTime": "16:30",
-   "endTime": "17:30",
-   "aula": "S09",
-   "title": "Storia della Sicilia",
-   "teacher": "PASQUARIELLO E.",
-   "category": "Storia & Pensiero",
-   "categoryColor": "bg-indigo-700",
-   "cod": "400",
-   "description": "",
-   "sospesa": true,
-   "motivo": "Festività"
+   "description": "Antica arte manuale dell'intreccio di canne, vimini ed essenze naturali per la creazione di ceste tradizionali e manufatti rustici."
   },
   {
    "id": "MAR-3",
@@ -201,9 +187,7 @@
    "category": "Arte & Creatività",
    "categoryColor": "bg-emerald-600",
    "cod": "120",
-   "description": "Workshop pratico di manipolazione di materiali misti, pittura polimaterica e riciclo artistico per opere creative e decorative.",
-   "sospesa": true,
-   "motivo": "Festività"
+   "description": "Workshop pratico di manipolazione di materiali misti, pittura polimaterica e riciclo artistico per opere creative e decorative."
   },
   {
    "id": "MAR-4",
@@ -216,9 +200,7 @@
    "category": "Benessere & Salute",
    "categoryColor": "bg-teal-600",
    "cod": "235",
-   "description": "Esercizi posturali a corpo libero con piccoli attrezzi per distendere la colonna, migliorare la respirazione e rinforzare le articolazioni in totale sicurezza.",
-   "sospesa": true,
-   "motivo": "Festività"
+   "description": "Esercizi posturali a corpo libero con piccoli attrezzi per distendere la colonna, migliorare la respirazione e rinforzare le articolazioni in totale sicurezza."
   },
   {
    "id": "MAR-5",
@@ -231,9 +213,7 @@
    "category": "Tecnologia & Digitale",
    "categoryColor": "bg-cyan-600",
    "cod": "545",
-   "description": "Primi passi con il computer: gestione delle cartelle, navigazione sicura sul web, utilizzo della posta elettronica e introduzione agli strumenti d'ufficio.",
-   "sospesa": true,
-   "motivo": "Festività"
+   "description": "Primi passi con il computer: gestione delle cartelle, navigazione sicura sul web, utilizzo della posta elettronica e introduzione agli strumenti d'ufficio."
   },
   {
    "id": "MAR-9",
@@ -246,9 +226,7 @@
    "category": "Lingue Straniere",
    "categoryColor": "bg-blue-600",
    "cod": "720",
-   "description": "",
-   "sospesa": true,
-   "motivo": "Festività"
+   "description": ""
   },
   {
    "id": "MAR-z1i43ujr",
@@ -261,9 +239,20 @@
    "category": "Tradizioni & Artigianato",
    "categoryColor": "bg-amber-700",
    "cod": "500",
-   "description": "",
-   "sospesa": true,
-   "motivo": "Festività"
+   "description": ""
+  },
+  {
+   "id": "MAR-mv593b0d",
+   "day": "MARTEDÌ",
+   "startTime": "17:30",
+   "endTime": "19:30",
+   "aula": "S09",
+   "title": "Storia della Sicilia",
+   "teacher": "PASQUARIELLO E.",
+   "category": "Storia & Pensiero",
+   "categoryColor": "bg-indigo-700",
+   "cod": "400",
+   "description": ""
   },
   {
    "id": "MAR-6",
@@ -276,23 +265,7 @@
    "category": "Danza & Musica",
    "categoryColor": "bg-rose-600",
    "cod": "210",
-   "description": "Studio dei passi fondamentali di valzer, mazurka, tango e balli da sala tradizionali condotti con eleganza e coordinazione in coppia.",
-   "sospesa": true,
-   "motivo": "Festività"
-  },
-  {
-   "id": "MER-d11affd8",
-   "day": "MERCOLEDÌ",
-   "startTime": "15:00",
-   "endTime": "16:30",
-   "aula": "S09",
-   "title": "Canto Corale",
-   "teacher": "PACI E.",
-   "category": "Musica & Voce",
-   "categoryColor": "bg-violet-600",
-   "cod": "140",
-   "description": "",
-   "nota": "Inizio alle 15:00"
+   "description": "Studio dei passi fondamentali di valzer, mazurka, tango e balli da sala tradizionali condotti con eleganza e coordinazione in coppia."
   },
   {
    "id": "MER-11",
@@ -311,26 +284,13 @@
    "id": "MER-10",
    "day": "MERCOLEDÌ",
    "startTime": "15:30",
-   "endTime": "16:30",
-   "aula": "S06",
+   "endTime": "17:30",
+   "aula": "Aula Magna",
    "title": "Storia della musica afroamericana",
    "teacher": "FRANZINI F.",
    "category": "Musica & Cultura",
    "categoryColor": "bg-violet-600",
    "cod": "050",
-   "description": ""
-  },
-  {
-   "id": "MER-2284a595",
-   "day": "MERCOLEDÌ",
-   "startTime": "16:30",
-   "endTime": "18:30",
-   "aula": "S09",
-   "title": "I presupposti biblici sull'Enciclica \"Magnifica Humanitas\"",
-   "teacher": "Padre Carmelo Russo",
-   "category": "Storia & Pensiero",
-   "categoryColor": "bg-indigo-700",
-   "cod": "450",
    "description": ""
   },
   {
@@ -386,6 +346,19 @@
    "description": "Sessione pomeridiana intermedia di balli di gruppo: passi sincronizzati e sequenze musicali per mantenersi sempre in forma e divertirsi."
   },
   {
+   "id": "MER-med800A",
+   "day": "MERCOLEDÌ",
+   "startTime": "17:30",
+   "endTime": "18:30",
+   "aula": "S09",
+   "title": "Medicina Lutelisir",
+   "teacher": "ALBANO G.",
+   "category": "Salute & Prevenzione",
+   "categoryColor": "bg-red-600",
+   "cod": "800A",
+   "description": "Incontri informativi su corretti stili di vita, prevenzione cardiovascolare, alimentazione equilibrata e sana longevità."
+  },
+  {
    "id": "MER-9",
    "day": "MERCOLEDÌ",
    "startTime": "18:30",
@@ -399,19 +372,6 @@
    "description": "Conclusione pomeridiana con balli sociali, ritmi pop e coinvolgimento per tutti i partecipanti."
   },
   {
-   "id": "GIO-1",
-   "day": "GIOVEDÌ",
-   "startTime": "15:30",
-   "endTime": "17:30",
-   "aula": "S09",
-   "title": "Storia del cinema italiano",
-   "teacher": "LAGANÀ S.",
-   "category": "Cinema d'Autore",
-   "categoryColor": "bg-sky-600",
-   "cod": "010",
-   "description": "Viaggio tra i capolavori del Neorealismo, la commedia all'italiana e i grandi registi che hanno reso celebre il cinema italiano nel mondo (Fellini, Visconti, Antonioni)."
-  },
-  {
    "id": "GIO-2",
    "day": "GIOVEDÌ",
    "startTime": "15:30",
@@ -422,7 +382,8 @@
    "category": "Mente & Strategia",
    "categoryColor": "bg-slate-700",
    "cod": "220",
-   "description": "Aperture, tattiche di mediogioco e finali. Esercizi di calcolo, schemi geometrici sulla scacchiera e partite ragionate per allenare la mente."
+   "description": "Aperture, tattiche di mediogioco e finali. Esercizi di calcolo, schemi geometrici sulla scacchiera e partite ragionate per allenare la mente.",
+   "sospesa": true
   },
   {
    "id": "GIO-3",
@@ -435,33 +396,8 @@
    "category": "Benessere & Salute",
    "categoryColor": "bg-teal-600",
    "cod": "235",
-   "description": "Sessione di scarico muscolare, allungamento dolce e respirazione guidata per favorire la coordinazione e la flessibilità corporea."
-  },
-  {
-   "id": "GIO-med",
-   "day": "GIOVEDÌ",
-   "startTime": "17:30",
-   "endTime": "18:30",
-   "aula": "S09",
-   "title": "Medicina Lutelisir",
-   "teacher": "ALBANO G.",
-   "category": "Salute & Prevenzione",
-   "categoryColor": "bg-red-600",
-   "cod": "800A",
-   "description": "Incontri informativi su corretti stili di vita, prevenzione cardiovascolare, alimentazione equilibrata e sana longevità."
-  },
-  {
-   "id": "GIO-5ki1s21d",
-   "day": "GIOVEDÌ",
-   "startTime": "17:30",
-   "endTime": "19:30",
-   "aula": "S08",
-   "title": "Tutto sulle erbe",
-   "teacher": "RUSSO M.",
-   "category": "Benessere & Salute",
-   "categoryColor": "bg-teal-600",
-   "cod": "255",
-   "description": ""
+   "description": "Sessione di scarico muscolare, allungamento dolce e respirazione guidata per favorire la coordinazione e la flessibilità corporea.",
+   "sospesa": true
   },
   {
    "id": "GIO-tr260",
@@ -474,7 +410,22 @@
    "category": "Benessere",
    "categoryColor": "bg-teal-600",
    "cod": "260",
-   "description": ""
+   "description": "",
+   "sospesa": true
+  },
+  {
+   "id": "GIO-5ki1s21d",
+   "day": "GIOVEDÌ",
+   "startTime": "17:30",
+   "endTime": "19:30",
+   "aula": "S08",
+   "title": "Tutto sulle erbe",
+   "teacher": "RUSSO M.",
+   "category": "Benessere & Salute",
+   "categoryColor": "bg-teal-600",
+   "cod": "255",
+   "description": "",
+   "sospesa": true
   },
   {
    "id": "GIO-6",
@@ -487,7 +438,8 @@
    "category": "Danza & Musica",
    "categoryColor": "bg-rose-600",
    "cod": "210",
-   "description": "Approfondimento delle figure di ballo liscio e latino-americano per consolidare posture, armonia di movimento ed eleganza."
+   "description": "Approfondimento delle figure di ballo liscio e latino-americano per consolidare posture, armonia di movimento ed eleganza.",
+   "sospesa": true
   },
   {
    "id": "GIO-in710",
@@ -500,6 +452,20 @@
    "category": "Lingue Straniere",
    "categoryColor": "bg-blue-600",
    "cod": "710",
+   "description": "",
+   "sospesa": true
+  },
+  {
+   "id": "VEN-can140",
+   "day": "VENERDÌ",
+   "startTime": "16:30",
+   "endTime": "18:30",
+   "aula": "Palestra",
+   "title": "Canto Corale",
+   "teacher": "PACI E.",
+   "category": "Musica & Voce",
+   "categoryColor": "bg-violet-600",
+   "cod": "140",
    "description": ""
   },
   {
@@ -508,38 +474,25 @@
    "startTime": "16:30",
    "endTime": "Termine",
    "aula": "S09",
-   "title": "I VENERDI' DELLA LUTE - MOSAICO '900 - \"I ribelli della Chiesa\"",
-   "teacher": "SCAMPITELLI ORIANA",
+   "title": "I VENERDI' DELLA LUTE - MOSAICO '900 - \"Enrico Berlinguer\"",
+   "teacher": "MANERI GUGLIELMO",
    "category": "Evento Speciale / Plenaria",
    "categoryColor": "bg-indigo-900",
    "cod": "900",
    "description": ""
   },
   {
-   "id": "VEN-dghgkjbz",
+   "id": "VEN-tar250",
    "day": "VENERDÌ",
-   "startTime": "16:30",
-   "endTime": "17:30",
+   "startTime": "18:30",
+   "endTime": "19:30",
    "aula": "Palestra",
-   "title": "Yoga Gruppo 1",
-   "teacher": "PACI E.",
-   "category": "Meditazione & Flessibilità",
-   "categoryColor": "bg-emerald-700",
-   "cod": "240",
-   "description": "Pratica yoga per il rilassamento del corpo e della mente. Asana dolci, respirazione pranayama e distensione finale per chiudere con serenità la settimana accademica."
-  },
-  {
-   "id": "VEN-3",
-   "day": "VENERDÌ",
-   "startTime": "17:30",
-   "endTime": "18:30",
-   "aula": "Palestra",
-   "title": "Yoga Gruppo 2",
-   "teacher": "PACI E.",
-   "category": "Meditazione & Flessibilità",
-   "categoryColor": "bg-emerald-700",
-   "cod": "240",
-   "description": "Pratica yoga per il rilassamento del corpo e della mente. Asana dolci, respirazione pranayama e distensione finale per chiudere con serenità la settimana accademica."
+   "title": "Tarantella e balli sociali",
+   "teacher": "LA SPADA C.",
+   "category": "Tradizioni Popolari",
+   "categoryColor": "bg-orange-600",
+   "cod": "250",
+   "description": "Musica tradizionale siciliana e del sud Italia: passi tipici della tarantella, ritmi con tamburelli e coinvolgenti danze popolari."
   }
  ]
 }
